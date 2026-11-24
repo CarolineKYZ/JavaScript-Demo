@@ -1,15 +1,31 @@
 <!DOCTYPE HTML>  
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JavaScript Practice</title>
-    <script src="java.js"></script>
+    <script src="java.js" defer></script>
 </head>
 <body>
 
 <h1>JavaScript Practice</h1>
-<h2>Exercise 1: Variables and data types</h2>
 
-<button id="inventoryCheck">Check Inventory</button>
+<label>Choose a product:</label>
+<select id="productSelection">
+    <option value="Plaid Shirt">Plaid Shirt</option>
+    <option value="Linen Shirt">Linen Shirt</option>
+    <option value="Cotton Shorts">Cotton Shorts</option>
+</select>
+
+
+<h2 id="productName"></h2>
+
+<p>Current Inventory: <span id="inventoryCount"></span></p>
+
+<button id="addInventory">Add One Item</button>
+
+<button id="remInventory">Remove One Item</button>
+
 <p id="result"></p>
 
 </body>
