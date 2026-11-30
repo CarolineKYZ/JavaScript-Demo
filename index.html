@@ -22,9 +22,22 @@
 
 <p>Current Inventory: <span id="inventoryCount"></span></p>
 
-<button id="addInventory">Add One Item</button>
+<form id=""inventoryForm>
 
-<button id="remInventory">Remove One Item</button>
+    <label for="">Quantity: </label>
+    <input type="number" id="quantityInput" min="1" max="10" step="1" value="1">
+    <br>
+    <span id="inputError" class="error-message"></span>
+    <br>
+    <button type="button" id="addQuantity">
+        Add Quantity
+    </button>
+        
+    <button type="button" id="removeQuantity">
+        Remove Quantity
+    </button>
+
+</form>
 
 <p id="result"></p>
 

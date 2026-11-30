@@ -56,18 +56,21 @@ function inventoryCheck(inventory) {
 }
 
 // function to add inventory
-function addInv (inventory){
-    inventory++;
-    return inventory;
+function addInv (amountAdded){
+
+    if (amountAdded > 0){
+        selectedItem.currInventory += amountAdded;  
+    }
 }
 
 // function to remove inventory, but never below 0
-function remInv(inventory){
-    if (inventory > 0){
-        inventory--;
-        return inventory;
+function remInv(amountRemoved){
+    let caclulation = selectedItem.currInventory;
+
+    if ((caclulation - amountRemoved) > 0){
+        selectedItem.currInventory -= amountRemoved;
     } else {
-        return 0;
+        selectedItem.currInventory = 0;
     }
 }
 
@@ -85,15 +88,41 @@ function updateInventoryDisplay(){
 }
 
 // function to reset on-screen inventory levels back to orginal values
-function resetInventoryDisplay(itemToReset){
+function resetInventoryDisplay(){
     selectedItem.currInventory = selectedItem.startingInventory;
 }
 
+// function to validate that quantity is within bounds, otherwise throws error
+function validateUserInput(input){
+    let error = false;
+
+    if (Number.isNaN(input) || input > 10 || input <= 0){
+        error = true;
+    }
+
+    // disable buttons if input is invalid
+    if (error) {
+        errorMessage.textContent = "Please input a number between 1-10";
+        decreaseButton.disabled = true;
+        increaseButton.disabled = true; 
+    } else {
+        errorMessage.textContent = "";
+        decreaseButton.disabled = false;
+        increaseButton.disabled = false; 
+    }
+}
+
 // find buttons from HTML elements 
-const increaseButton = document.getElementById("addInventory");
-const decreaseButton = document.getElementById("remInventory");
+//const increaseButton = document.getElementById("addInventory");
+//const decreaseButton = document.getElementById("remInventory");
+
+const increaseButton = document.getElementById("addQuantity");
+const decreaseButton = document.getElementById("removeQuantity");
+const userInput = document.getElementById("quantityInput");
 const resetButton = document.getElementById("resetInventory");
 const result = document.getElementById("result");
+const errorMessage = document.getElementById("inputError");
+let quantity = Number(userInput.value);
 
 // call to init inventory display on site
 updateInventoryDisplay();
@@ -105,20 +134,26 @@ selectionElement.addEventListener("change", (event) => {
     updateInventoryDisplay();
 });
 
+// event listener for input quantity form
+userInput.addEventListener("change", (event) => {
+    quantity = Number(event.target.value);
+    validateUserInput(quantity);
+}); 
+
 // event listener for 'add one' button
 increaseButton.addEventListener("click", function(){
-    selectedItem.currInventory = addInv(selectedItem.currInventory);
+    addInv(quantity);
     updateInventoryDisplay();
 });
 
 // event listener for 'remove one' button
 decreaseButton.addEventListener("click", function() {
-    selectedItem.currInventory = remInv(selectedItem.currInventory);
+    remInv(quantity);
     updateInventoryDisplay();
 });
 
 // event listener for 'reset inventory' button
 resetButton.addEventListener("click", function() {
-    resetInventoryDisplay(selectedItem);
+    resetInventoryDisplay();
     updateInventoryDisplay();
 });
