@@ -29,6 +29,13 @@ let selectedItem = matchSelectedValue(selectedProduct);
 // find HTML elements
 const productNameElement = document.getElementById("productName");
 const inventoryNameElement = document.getElementById("inventoryCount");
+const increaseButton = document.getElementById("addQuantity");
+const decreaseButton = document.getElementById("removeQuantity");
+const userInput = document.getElementById("quantityInput");
+const resetButton = document.getElementById("resetInventory");
+const result = document.getElementById("result");
+const errorMessage = document.getElementById("inputError");
+let quantity = Number(userInput.value);
 
 // display product information 
 productNameElement.textContent = selectedItem.productName;
@@ -46,12 +53,18 @@ function matchSelectedValue(value){
 
 // function to check inventory 
 function inventoryCheck(inventory) {
+    result.classList.remove("in-stock", "low-stock", "out-of-stock");
+
     if (inventory > 10 ){
-        return "In stock";
+        result.classList.add("in-stock");
+        return "In Stock";
+        
     } else if (inventory > 0){
-        return "Low stock";
+        result.classList.add("low-stock");
+        return "Low Stock";
     } else {
-        return "Out of stock";
+        result.classList.add("out-of-stock");
+        return "Out of Stock";
     }
 }
 
@@ -111,18 +124,6 @@ function validateUserInput(input){
         increaseButton.disabled = false; 
     }
 }
-
-// find buttons from HTML elements 
-//const increaseButton = document.getElementById("addInventory");
-//const decreaseButton = document.getElementById("remInventory");
-
-const increaseButton = document.getElementById("addQuantity");
-const decreaseButton = document.getElementById("removeQuantity");
-const userInput = document.getElementById("quantityInput");
-const resetButton = document.getElementById("resetInventory");
-const result = document.getElementById("result");
-const errorMessage = document.getElementById("inputError");
-let quantity = Number(userInput.value);
 
 // call to init inventory display on site
 updateInventoryDisplay();
