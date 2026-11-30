@@ -1,22 +1,27 @@
 
-// object creation
+// object creation of inventory items
 const item1 = {
     productName: "Plaid Shirt",
-    inventory: 3,
+    startingInventory: 3,
+    currInventory: 3,
 };
 
 const item2 = {
     productName: "Linen Shirt",
-    inventory: 8,
+    startingInventory: 8,
+    currInventory: 8,
 };
 
 const item3 = {
     productName: "Cotton Shorts",
-    inventory: 12,
+    startingInventory: 12,
+    currInventory: 12,
 };
 
+// array of available items 
 const productArray = [item1, item2, item3];
 
+// find item from HTML dropdown 
 let selectionElement = document.getElementById("productSelection");
 let selectedProduct = selectionElement.value;
 let selectedItem = matchSelectedValue(selectedProduct);
@@ -27,8 +32,9 @@ const inventoryNameElement = document.getElementById("inventoryCount");
 
 // display product information 
 productNameElement.textContent = selectedItem.productName;
-inventoryNameElement.textContent = selectedItem.inventory;
+inventoryNameElement.textContent = selectedItem.currInventory;
 
+// function to match user selected dropdown with one of items in productArray
 function matchSelectedValue(value){
 
     for (let i=0; i<productArray.length; i++){
@@ -37,7 +43,6 @@ function matchSelectedValue(value){
         }
     }
 }
-
 
 // function to check inventory 
 function inventoryCheck(inventory) {
@@ -66,45 +71,54 @@ function remInv(inventory){
     }
 }
 
+// function to update on-screen inventory counts and button displays
 function updateInventoryDisplay(){
-    inventoryNameElement.textContent = selectedItem.inventory;
+    inventoryNameElement.textContent = selectedItem.currInventory;
     productNameElement.textContent = selectedItem.productName;
-    result.textContent = inventoryCheck(selectedItem.inventory);
+    result.textContent = inventoryCheck(selectedItem.currInventory);
 
-    if (selectedItem.inventory == 0){
+    if (selectedItem.currInventory == 0){
         decreaseButton.disabled = true;
-    } else if (selectedItem.inventory > 0) {
+    } else if (selectedItem.currInventory > 0) {
         decreaseButton.disabled = false;
     }
 }
 
+// function to reset on-screen inventory levels back to orginal values
+function resetInventoryDisplay(itemToReset){
+    selectedItem.currInventory = selectedItem.startingInventory;
+}
 
-// listen for button clicks 
+// find buttons from HTML elements 
 const increaseButton = document.getElementById("addInventory");
 const decreaseButton = document.getElementById("remInventory");
+const resetButton = document.getElementById("resetInventory");
 const result = document.getElementById("result");
 
+// call to init inventory display on site
 updateInventoryDisplay();
 
+// event listener for dropdown list; waits for updates
 selectionElement.addEventListener("change", (event) => {
     selectedProduct = event.target.value;
     selectedItem = matchSelectedValue(selectedProduct);
     updateInventoryDisplay();
 });
 
+// event listener for 'add one' button
 increaseButton.addEventListener("click", function(){
-    selectedItem.inventory = addInv(selectedItem.inventory);
+    selectedItem.currInventory = addInv(selectedItem.currInventory);
     updateInventoryDisplay();
 });
 
+// event listener for 'remove one' button
 decreaseButton.addEventListener("click", function() {
-    selectedItem.inventory = remInv(selectedItem.inventory);
+    selectedItem.currInventory = remInv(selectedItem.currInventory);
     updateInventoryDisplay();
 });
 
-function calculateTotal (price, quantity) {
-    return price * quantity;
-}
-
-const finalPrice = calculateTotal(50, 3);
-console.log(finalPrice);
+// event listener for 'reset inventory' button
+resetButton.addEventListener("click", function() {
+    resetInventoryDisplay(selectedItem);
+    updateInventoryDisplay();
+});
