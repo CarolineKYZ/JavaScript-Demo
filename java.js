@@ -2,18 +2,21 @@
 // object creation of inventory items
 const item1 = {
     productName: "Plaid Shirt",
+    imageName: "images/plaid_shirt.jpg",
     startingInventory: 3,
     currInventory: 3,
 };
 
 const item2 = {
     productName: "Linen Shirt",
+    imageName: "images/linen_shirt.jpg",
     startingInventory: 8,
     currInventory: 8,
 };
 
 const item3 = {
     productName: "Cotton Shorts",
+    imageName: "images/cotton_shorts.jpg",
     startingInventory: 12,
     currInventory: 12,
 };
@@ -28,6 +31,7 @@ let selectedItem = matchSelectedValue(selectedProduct);
 
 // find HTML elements
 const productNameElement = document.getElementById("productName");
+const imageNameElement = document.getElementById("productImage");
 const inventoryNameElement = document.getElementById("inventoryCount");
 const increaseButton = document.getElementById("addQuantity");
 const decreaseButton = document.getElementById("removeQuantity");
@@ -39,6 +43,7 @@ let quantity = Number(userInput.value);
 
 // display product information 
 productNameElement.textContent = selectedItem.productName;
+imageNameElement.src = selectedItem.imageName;
 inventoryNameElement.textContent = selectedItem.currInventory;
 
 // function to match user selected dropdown with one of items in productArray
@@ -90,6 +95,7 @@ function remInv(amountRemoved){
 // function to update on-screen inventory counts and button displays
 function updateInventoryDisplay(){
     inventoryNameElement.textContent = selectedItem.currInventory;
+    imageNameElement.src = selectedItem.imageName;
     productNameElement.textContent = selectedItem.productName;
     result.textContent = inventoryCheck(selectedItem.currInventory);
 
