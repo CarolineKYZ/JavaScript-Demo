@@ -9,15 +9,36 @@
 </head>
 <body>
 
-<h1>JavaScript Practice</h1>
+<div class="hero">
+    <div class="inline-button">
+        <h1 class="hero-header">JavaScript Practice</h1>
+        <button id="collapseIcon" class="collapse-icon"></button>
+    </div>
+    <p id="subext" class="hero-subtext">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
+        sed do eiusmod tempor incididunt ut labore et dolore magna 
+        aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
+        ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+        Duis aute irure dolor in reprehenderit in voluptate velit esse 
+        cillum dolore eu fugiat nulla pariatur.
+    </p>
+</div>
 
-<label>Choose a product:</label>
-<select id="productSelection">
-    <option value="Plaid Shirt">Plaid Shirt</option>
-    <option value="Linen Shirt">Linen Shirt</option>
-    <option value="Cotton Shorts">Cotton Shorts</option>
-</select>
+<div class="product-controls">
+    <div>
+        <label>Search Products:</label>
+        <input type="text" id="productSearch" placeholder="Search by name...">
+    </div>
 
+    <div>
+        <label>Choose a product:</label>
+        <select id="productSelection">
+            <option value="Plaid Shirt">Plaid Shirt</option>
+            <option value="Linen Shirt">Linen Shirt</option>
+            <option value="Cotton Shorts">Cotton Shorts</option>
+        </select>
+    </div>
+</div>
 
 <h2 id="productName"></h2>
 

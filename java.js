@@ -42,12 +42,15 @@ let selectedItem = matchSelectedValue(selectedProduct);
 const productNameElement = document.getElementById("productName");
 const imageNameElement = document.getElementById("productImage");
 const inventoryNameElement = document.getElementById("inventoryCount");
+const searchProductElement = document.getElementById("productSearch");
 const increaseButton = document.getElementById("addQuantity");
 const decreaseButton = document.getElementById("removeQuantity");
 const userInput = document.getElementById("quantityInput");
 const resetButton = document.getElementById("resetInventory");
 const result = document.getElementById("result");
 const errorMessage = document.getElementById("inputError");
+const collapseButton = document.getElementById("collapseIcon");
+const subtextElement = document.getElementById("subext");
 let quantity = Number(userInput.value);
 
 // display product information 
@@ -63,6 +66,30 @@ function matchSelectedValue(value){
             return productArray[i];
         }
     }
+}
+
+// function to filter products from search term
+function filterProducts (searchTerm){
+
+    // filter to find matching elements
+    const matches = productArray.filter( item =>
+        item.productName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  
+    // clear selection dropdown 
+    selectionElement.innerHTML = "";
+
+    // create new dropdown option for each matching product
+    matches.forEach(item => {
+        const option = document.createElement("option");
+
+        option.value = item.productName;
+        option.textContent = item.productName;
+
+        selectionElement.appendChild(option);
+
+    });
+
 }
 
 // function to save current product inventory to local browser storage
@@ -157,6 +184,12 @@ selectionElement.addEventListener("change", (event) => {
     updateInventoryDisplay();
 });
 
+// event listener for product search filter 
+searchProductElement.addEventListener("input", (event) => {
+    let searchTerm = event.target.value.toLowerCase();
+    filterProducts(searchTerm);
+});
+
 // event listener for input quantity form
 userInput.addEventListener("change", (event) => {
     quantity = Number(event.target.value);
@@ -182,4 +215,9 @@ resetButton.addEventListener("click", function() {
     resetInventoryDisplay();
     updateInventoryDisplay();
     saveInventory();
+});
+
+// event listener for collapse text button
+collapseButton.addEventListener("click", function() {
+    subtextElement.hidden = true;
 });
