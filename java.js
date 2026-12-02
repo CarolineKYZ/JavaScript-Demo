@@ -22,7 +22,16 @@ const item3 = {
 };
 
 // array of available items 
-const productArray = [item1, item2, item3];
+const defaultProducts = [item1, item2, item3];
+const savedProducts = localStorage.getItem("inventoryProducts");
+let productArray;
+
+// load saved products
+if (savedProducts !== null){
+    productArray = JSON.parse(savedProducts);
+} else {
+    productArray = defaultProducts.map(product => ({...product }));
+}
 
 // find item from HTML dropdown 
 let selectionElement = document.getElementById("productSelection");
@@ -54,6 +63,13 @@ function matchSelectedValue(value){
             return productArray[i];
         }
     }
+}
+
+// function to save current product inventory to local browser storage
+function saveInventory (){
+    const inventoryData = JSON.stringify(productArray);
+
+    localStorage.setItem("inventoryProducts", inventoryData);
 }
 
 // function to check inventory 
@@ -151,16 +167,19 @@ userInput.addEventListener("change", (event) => {
 increaseButton.addEventListener("click", function(){
     addInv(quantity);
     updateInventoryDisplay();
+    saveInventory();
 });
 
 // event listener for 'remove one' button
 decreaseButton.addEventListener("click", function() {
     remInv(quantity);
     updateInventoryDisplay();
+    saveInventory();
 });
 
 // event listener for 'reset inventory' button
 resetButton.addEventListener("click", function() {
     resetInventoryDisplay();
     updateInventoryDisplay();
+    saveInventory();
 });
