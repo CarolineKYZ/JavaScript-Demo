@@ -42,6 +42,7 @@ let selectedItem = matchSelectedValue(selectedProduct);
 const productNameElement = document.getElementById("productName");
 const imageNameElement = document.getElementById("productImage");
 const inventoryNameElement = document.getElementById("inventoryCount");
+const inventoryOverview = document.getElementById("inventorySummary");
 const searchProductElement = document.getElementById("productSearch");
 const increaseButton = document.getElementById("addQuantity");
 const decreaseButton = document.getElementById("removeQuantity");
@@ -149,6 +150,27 @@ function updateInventoryDisplay(){
     }
 }
 
+function updateInventorySummary (){
+    const totalText = document.createElement('p');
+    let totalInventory = 0;
+
+    inventoryOverview.replaceChildren();
+
+    productArray.forEach(product => {
+        const itemText = document.createElement('p');
+
+        itemText.textContent = product.productName + ": " + product.currInventory;
+        totalInventory += product.currInventory;
+
+        inventoryOverview.appendChild(itemText);
+        
+    });
+
+    totalText.textContent = "Total Inventory: " + totalInventory;
+    inventoryOverview.appendChild(totalText);
+
+}
+
 // function to reset on-screen inventory levels back to orginal values
 function resetInventoryDisplay(){
     selectedItem.currInventory = selectedItem.startingInventory;
@@ -174,8 +196,9 @@ function validateUserInput(input){
     }
 }
 
-// call to init inventory display on site
+// call to init inventory displayss on the site
 updateInventoryDisplay();
+updateInventorySummary();
 
 // event listener for dropdown list; waits for updates
 selectionElement.addEventListener("change", (event) => {
@@ -201,6 +224,7 @@ increaseButton.addEventListener("click", function(){
     addInv(quantity);
     updateInventoryDisplay();
     saveInventory();
+    updateInventorySummary();
 });
 
 // event listener for 'remove one' button
@@ -208,6 +232,7 @@ decreaseButton.addEventListener("click", function() {
     remInv(quantity);
     updateInventoryDisplay();
     saveInventory();
+    updateInventorySummary();
 });
 
 // event listener for 'reset inventory' button
@@ -215,6 +240,7 @@ resetButton.addEventListener("click", function() {
     resetInventoryDisplay();
     updateInventoryDisplay();
     saveInventory();
+    updateInventorySummary();
 });
 
 // event listener for collapse text button

@@ -24,50 +24,60 @@
     </p>
 </div>
 
-<div class="product-controls">
-    <div>
-        <label>Search Products:</label>
-        <input type="text" id="productSearch" placeholder="Search by name...">
+<div class="inventory-content">
+    <div class="left-panel">
+        <h3>Inventory Overview</h3>
+        <p id="inventorySummary"></p>
     </div>
 
-    <div>
-        <label>Choose a product:</label>
-        <select id="productSelection">
-            <option value="Plaid Shirt">Plaid Shirt</option>
-            <option value="Linen Shirt">Linen Shirt</option>
-            <option value="Cotton Shorts">Cotton Shorts</option>
-        </select>
+    <div class="right-panel">
+        <div class="product-controls">
+            <div>
+                <label>Search Products:</label>
+                <input type="text" id="productSearch" placeholder="Search by name...">
+            </div>
+
+            <div>
+                <label>Choose a product:</label>
+                <select id="productSelection">
+                    <option value="Plaid Shirt">Plaid Shirt</option>
+                    <option value="Linen Shirt">Linen Shirt</option>
+                    <option value="Cotton Shorts">Cotton Shorts</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 id="productName"></h2>
+
+        <img id="productImage" src="images/plaid_shirt.jpg"> 
+
+        <p>Current Inventory: <span id="inventoryCount"></span></p>
+
+        <form id=""inventoryForm>
+
+            <label for="">Quantity: </label>
+            <input type="number" id="quantityInput" min="1" max="10" step="1" value="1">
+            <br>
+            <span id="inputError" class="error-message"></span>
+            <br>
+            <button type="button" id="addQuantity">
+                Add Quantity
+            </button>
+                
+            <button type="button" id="removeQuantity">
+                Remove Quantity
+            </button>
+
+        </form>
+
+
+        <p id="result" class="stock-status"></p>
+
+        <br>
+        <button id="resetInventory">Reset Inventory</button>
     </div>
 </div>
 
-<h2 id="productName"></h2>
-
-<img id="productImage" src="images/plaid_shirt.jpg"> 
-
-<p>Current Inventory: <span id="inventoryCount"></span></p>
-
-<form id=""inventoryForm>
-
-    <label for="">Quantity: </label>
-    <input type="number" id="quantityInput" min="1" max="10" step="1" value="1">
-    <br>
-    <span id="inputError" class="error-message"></span>
-    <br>
-    <button type="button" id="addQuantity">
-        Add Quantity
-    </button>
-        
-    <button type="button" id="removeQuantity">
-        Remove Quantity
-    </button>
-
-</form>
-
-
-<p id="result" class="stock-status"></p>
-
-<br>
-<button id="resetInventory">Reset Inventory</button>
 
 </body>
 </html>
