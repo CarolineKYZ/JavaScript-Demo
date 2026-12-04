@@ -58,6 +58,7 @@ let quantity = Number(userInput.value);
 productNameElement.textContent = selectedItem.productName;
 imageNameElement.src = selectedItem.imageName;
 inventoryNameElement.textContent = selectedItem.currInventory;
+inventoryNameElement.hidden = true;
 
 // function to match user selected dropdown with one of items in productArray
 function matchSelectedValue(value){

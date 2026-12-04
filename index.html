@@ -6,15 +6,16 @@
     <title>JavaScript Practice</title>
     <script src="java.js" defer></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=manage_search" />
 </head>
 <body>
 
-<div class="hero">
+<header>
     <div class="inline-button">
-        <h1 class="hero-header">JavaScript Practice</h1>
+        <h1>JavaScript Practice</h1>
         <button id="collapseIcon" class="collapse-icon"></button>
     </div>
-    <p id="subext" class="hero-subtext">
+    <p id="subext">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
         sed do eiusmod tempor incididunt ut labore et dolore magna 
         aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
@@ -22,22 +23,21 @@
         Duis aute irure dolor in reprehenderit in voluptate velit esse 
         cillum dolore eu fugiat nulla pariatur.
     </p>
-</div>
+</header>
 
-<div class="inventory-content">
-    <div class="left-panel">
+<main>
+    <section class="left-panel">
         <h3>Inventory Overview</h3>
         <p id="inventorySummary"></p>
-    </div>
+    </section>
 
-    <div class="right-panel">
+    <section class="right-panel">
         <div class="product-controls">
-            <div>
-                <label>Search Products:</label>
+            <div class="search">
+                <span class="search-icon material-symbols-outlined">manage_search</span>
                 <input type="text" id="productSearch" placeholder="Search by name...">
             </div>
-
-            <div>
+            <div class="dropdown">
                 <label>Choose a product:</label>
                 <select id="productSelection">
                     <option value="Plaid Shirt">Plaid Shirt</option>
@@ -49,17 +49,18 @@
 
         <h2 id="productName"></h2>
 
-        <img id="productImage" src="images/plaid_shirt.jpg"> 
+        <img id="productImage" src="images/plaid_shirt.jpg"> <br>
 
-        <p>Current Inventory: <span id="inventoryCount"></span></p>
+        <p id="result" class="stock-status"></p>
+
+       <p><span id="inventoryCount"></span></p>
 
         <form id=""inventoryForm>
-
             <label for="">Quantity: </label>
-            <input type="number" id="quantityInput" min="1" max="10" step="1" value="1">
-            <br>
-            <span id="inputError" class="error-message"></span>
-            <br>
+            <input type="number" id="quantityInput" min="1" max="10" step="1" value="1"><br>
+
+            <span id="inputError" class="error-message"></span><br>
+            
             <button type="button" id="addQuantity">
                 Add Quantity
             </button>
@@ -67,17 +68,15 @@
             <button type="button" id="removeQuantity">
                 Remove Quantity
             </button>
-
         </form>
 
-
-        <p id="result" class="stock-status"></p>
-
-        <br>
         <button id="resetInventory">Reset Inventory</button>
-    </div>
-</div>
+    </section>
+</main>
 
+<footer>
+    <p>This project was created by Caroline</p>
+</footer>
 
 </body>
 </html>
