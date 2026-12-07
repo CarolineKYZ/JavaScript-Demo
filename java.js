@@ -44,8 +44,10 @@ const imageNameElement = document.getElementById("productImage");
 const inventoryNameElement = document.getElementById("inventoryCount");
 const inventoryOverview = document.getElementById("inventorySummary");
 const searchProductElement = document.getElementById("productSearch");
-const increaseButton = document.getElementById("addQuantity");
-const decreaseButton = document.getElementById("removeQuantity");
+const increaseQButton = document.getElementById("increaseQuantity");
+const decreaseQButton = document.getElementById("decreaseQuantity");
+const addButton = document.getElementById("addQuantity");
+const removeButton = document.getElementById("removeQuantity");
 const userInput = document.getElementById("quantityInput");
 const resetButton = document.getElementById("resetInventory");
 const result = document.getElementById("result");
@@ -145,9 +147,9 @@ function updateInventoryDisplay(){
     result.textContent = inventoryCheck(selectedItem.currInventory);
 
     if (selectedItem.currInventory == 0){
-        decreaseButton.disabled = true;
+        removeButton.disabled = true;
     } else if (selectedItem.currInventory > 0) {
-        decreaseButton.disabled = false;
+        removeButton.disabled = false;
     }
 }
 
@@ -161,6 +163,13 @@ function updateInventorySummary (){
         const itemText = document.createElement('p');
 
         itemText.textContent = product.productName + ": " + product.currInventory;
+
+        if (product === selectedItem){
+            itemText.classList.add("highlight-selected");
+        } else {
+            itemText.classList.add("inventory-summary");
+        }
+
         totalInventory += product.currInventory;
 
         inventoryOverview.appendChild(itemText);
@@ -168,6 +177,7 @@ function updateInventorySummary (){
     });
 
     totalText.textContent = "Total Inventory: " + totalInventory;
+    totalText.classList.add("total-inv-text");
     inventoryOverview.appendChild(totalText);
 
 }
@@ -188,16 +198,28 @@ function validateUserInput(input){
     // disable buttons if input is invalid
     if (error) {
         errorMessage.textContent = "Please input a number between 1-10";
-        decreaseButton.disabled = true;
-        increaseButton.disabled = true; 
+        removeButton.disabled = true;
+        addButton.disabled = true; 
     } else {
         errorMessage.textContent = "";
-        decreaseButton.disabled = false;
-        increaseButton.disabled = false; 
+        removeButton.disabled = false;
+        addButton.disabled = false; 
     }
 }
 
-// call to init inventory displayss on the site
+function increaseQuantityInput(value) {
+    value++;
+    userInput.value = value;
+    return value;
+}
+
+function decreaseQuantityInput(value) {
+    value--;
+    userInput.value = value;
+    return value;
+}
+
+// call to init inventory displays on the site
 updateInventoryDisplay();
 updateInventorySummary();
 
@@ -206,6 +228,7 @@ selectionElement.addEventListener("change", (event) => {
     selectedProduct = event.target.value;
     selectedItem = matchSelectedValue(selectedProduct);
     updateInventoryDisplay();
+    updateInventorySummary();
 });
 
 // event listener for product search filter 
@@ -220,8 +243,18 @@ userInput.addEventListener("change", (event) => {
     validateUserInput(quantity);
 }); 
 
+increaseQButton.addEventListener("click", function(){
+    quantity = increaseQuantityInput(quantity); 
+    validateUserInput(quantity);
+});
+
+decreaseQButton.addEventListener("click", function(){
+    quantity = decreaseQuantityInput(quantity); 
+    validateUserInput(quantity);
+});
+
 // event listener for 'add one' button
-increaseButton.addEventListener("click", function(){
+addButton.addEventListener("click", function(){
     addInv(quantity);
     updateInventoryDisplay();
     saveInventory();
@@ -229,7 +262,7 @@ increaseButton.addEventListener("click", function(){
 });
 
 // event listener for 'remove one' button
-decreaseButton.addEventListener("click", function() {
+removeButton.addEventListener("click", function() {
     remInv(quantity);
     updateInventoryDisplay();
     saveInventory();
@@ -242,9 +275,4 @@ resetButton.addEventListener("click", function() {
     updateInventoryDisplay();
     saveInventory();
     updateInventorySummary();
-});
-
-// event listener for collapse text button
-collapseButton.addEventListener("click", function() {
-    subtextElement.hidden = true;
 });
