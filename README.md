@@ -2,6 +2,8 @@
 
 A browser-based inventory management application built with HTML, CSS, and vanilla JavaScript. This project showcases fundamental JavaScript concepts such as control flow, functions, data structures, DOM manipulation, and error handling. 
 
+### Live Demo: [https://carolinekyz.github.io/JavaScript-Demo/](https://carolinekyz.github.io/JavaScript-Demo/)
+
 ![Screenshot of the finished demo project](https://raw.githubusercontent.com/CarolineKYZ/JavaScript-Demo/refs/heads/main/project-interface-screenshot.png)
 
 
