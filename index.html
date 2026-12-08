@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Practice</title>
+    <title>JavaScript Demo</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- Links to JS & CSS -->
     <script src="java.js" defer></script>
     <link rel="stylesheet" href="style.css">
 
@@ -15,15 +18,14 @@
 
 <header>
     <div class="inline-button">
-        <h1>JavaScript Practice</h1>
+        <h1>JavaScript Demo</h1>
     </div>
     <p id="subext">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-        sed do eiusmod tempor incididunt ut labore et dolore magna 
-        aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
-        ullamco laboris nisi ut aliquip ex ea commodo consequat. 
-        Duis aute irure dolor in reprehenderit in voluptate velit esse 
-        cillum dolore eu fugiat nulla pariatur.
+        A browser-based inventory management demo built with HTML, CSS, and JavaScript. 
+        Users can search and select products, update inventory quantities, reset values, 
+        and monitor stock levels through an inventory overview and stock level notifications. 
+        The project features real-time inventory updates, stock status indicators, and local 
+        storage to preserve changes between visits, as well as error handling for input values.
     </p>
 </header>
 
@@ -79,6 +81,7 @@
         </form>
 
                <span id="inputError" class="error-message"></span><br>
+
         </div>
 
         <div class="right-containers">
@@ -100,8 +103,26 @@
     </section>
 </main>
 
-<footer class="site-footer">
+<footer>
+    <div class="site-footer">
+        <h3>Demo Projects</h3>
+        <p>
+            This demo is part of a collection of projects developed by Caroline Kays, <br>
+            showcasing different web development skills. Imagery is sourced from <br>
+            <a href="https://www.uniqlo.com/us/en/" target="_blank">Uniqlo</a>
+            and icons are curdosy of <a href="https://fonts.google.com/icons">Google Fonts</a> and <a href="https://iconmonstr.com/">Iconmonstr</a>.
+        </p>
 
+        <div class="socials">
+            <button type="button" class="github" onclick="window.location.href='https://github.com/CarolineKYZ'"></button>
+            <button type="button" class="git"  onclick="window.location.href='https://github.com/CarolineKYZ/JavaScript-Demo'"></button>
+            <button type="button" class="linkedin" onclick="window.location.href='https://www.linkedin.com/in/carolinekays/'"></button>
+        </div>
+    </div>
+
+    <div class="bottom-footer">
+        <p>Copyright &copy;2026</p>
+    </div>
 </footer>
 
 </body>

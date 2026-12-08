@@ -1,4 +1,3 @@
-
 // object creation of inventory items
 const item1 = {
     productName: "Plaid Shirt",
@@ -91,7 +90,6 @@ function filterProducts (searchTerm){
         option.textContent = item.productName;
 
         selectionElement.appendChild(option);
-
     });
 
 }
@@ -99,7 +97,6 @@ function filterProducts (searchTerm){
 // function to save current product inventory to local browser storage
 function saveInventory (){
     const inventoryData = JSON.stringify(productArray);
-
     localStorage.setItem("inventoryProducts", inventoryData);
 }
 
@@ -120,7 +117,7 @@ function inventoryCheck(inventory) {
     }
 }
 
-// function to add inventory
+// function to add inventory amount
 function addInv (amountAdded){
 
     if (amountAdded > 0){
@@ -153,6 +150,7 @@ function updateInventoryDisplay(){
     }
 }
 
+// function to update text on left side panel
 function updateInventorySummary (){
     const totalText = document.createElement('p');
     let totalInventory = 0;
@@ -171,15 +169,12 @@ function updateInventorySummary (){
         }
 
         totalInventory += product.currInventory;
-
-        inventoryOverview.appendChild(itemText);
-        
+        inventoryOverview.appendChild(itemText);    
     });
 
     totalText.textContent = "Total Inventory: " + totalInventory;
     totalText.classList.add("total-inv-text");
     inventoryOverview.appendChild(totalText);
-
 }
 
 // function to reset on-screen inventory levels back to orginal values
@@ -207,12 +202,14 @@ function validateUserInput(input){
     }
 }
 
+// function to increase quantity value 
 function increaseQuantityInput(value) {
     value++;
     userInput.value = value;
     return value;
 }
 
+// function to decrease quantity value 
 function decreaseQuantityInput(value) {
     value--;
     userInput.value = value;
@@ -243,11 +240,13 @@ userInput.addEventListener("change", (event) => {
     validateUserInput(quantity);
 }); 
 
+// event listener for up arrow quantity form
 increaseQButton.addEventListener("click", function(){
     quantity = increaseQuantityInput(quantity); 
     validateUserInput(quantity);
 });
 
+// event listener for down arrow quantity form
 decreaseQButton.addEventListener("click", function(){
     quantity = decreaseQuantityInput(quantity); 
     validateUserInput(quantity);
